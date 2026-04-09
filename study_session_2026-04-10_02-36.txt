@@ -1,0 +1,83 @@
+============================================================
+MIRROR AGENT — STUDY SESSION
+============================================================
+Date     : April 10, 2026
+Time     : 02:36 AM
+Duration : 38s
+
+────────────────────────────────────────────────────────────
+SESSION STATS
+────────────────────────────────────────────────────────────
+Messages      : 1
+Total tokens  : 2,314
+Input tokens  : 1,135
+Output tokens : 1,179
+Est. cost     : $0.001601
+
+────────────────────────────────────────────────────────────
+FULL CONVERSATION
+────────────────────────────────────────────────────────────
+USER:
+what is llm hallucination
+
+ASSISTANT:
+**LLM Hallucination**
+
+LLM (Large Language Model) hallucination is a phenomenon where the model generates information that is not present in the input data or training corpus. This can happen when the model is attempting to complete a task or answer a question, but it makes things up instead of admitting uncertainty or lack of knowledge.
+
+**Types of LLM Hallucination**
+
+There are several types of hallucination that can occur in LLMs:
+
+* **Factual hallucination**: The model generates information that is factually incorrect, such as dates, names, or events.
+* **Contextual hallucination**: The model generates information that is not relevant to the context of the input data or conversation.
+* **Semantic hallucination**: The model generates information that is semantically incorrect, such as misinterpreting the meaning of a word or phrase.
+
+**Causes of LLM Hallucination**
+
+LLM hallucination can be caused by a variety of factors, including:
+
+* **Overfitting**: The model has become too specialized to the training data and is unable to generalize to new situations.
+* **Lack of data**: The model has not been trained on sufficient data to be aware of the limitations of its knowledge.
+* **Ambiguity**: The input data or context is ambiguous, leading the model to make incorrect inferences.
+* **Model design**: The model is designed to prioritize generating text over accuracy, leading to hallucinations.
+
+**Mitigation Strategies**
+
+Several strategies can be used to mitigate LLM hallucination:
+
+* **Data augmentation**: Increase the size and diversity of the training data to reduce overfitting.
+* **Regularization**: Add regularization techniques, such as dropout or L1/L2 regularization, to prevent overfitting.
+* **Calibration**: Use techniques, such as temperature scaling or label smoothing, to improve the model's confidence estimates.
+* **Post-processing**: Use post-processing techniques, such as fact-checking or human review, to detect and correct hallucinations.
+
+**Mirror Agent Use Case**
+
+In the context of Mirror Agent, LLM hallucination can occur when the model is generating responses to user queries. To mitigate this, we can use techniques such as data augmentation, regularization, and calibration. We can also use post-processing techniques, such as fact-checking or human review, to detect and correct hallucinations.
+
+**Code Example**
+
+Here is an example of how we can use temperature scaling to improve the model's confidence estimates:
+```python
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+# Load pre-trained model and tokenizer
+model = AutoModelForSequenceClassification.from_pretrained("bert-base-uncased")
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+
+# Set temperature scaling parameter
+temperature = 0.5
+
+# Get input text and generate response
+input_text = "What is the capital of France?"
+response = model.generate(input_text, temperature=temperature)
+
+# Get confidence estimate
+confidence = model.confidence(response)
+
+# Check for hallucination
+if confidence < 0.5:
+    print("Hallucination detected!")
+```
+Note that this is just a simple example and in practice, we would need to use more sophisticated techniques to mitigate LLM hallucination.
